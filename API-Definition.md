@@ -123,7 +123,7 @@ Sent if a player wants to move
 {
     "type":"lobbiesResponse",
     "senderId":"_server_",
-    "data":[{"name":"Lobby1",playerCount:2},{"name":"_someLobby_",playerCount:1}]
+    "data":[{"name":"Lobby1",playerCount:2,"lobbyId":[1,15421]},{"name":"_someLobby_",playerCount:1,"lobbyId":[1,15421]}]
 }
 ```
 * `_someLobby_` Name of a Lobby.
