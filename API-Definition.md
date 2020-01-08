@@ -15,9 +15,53 @@ Creates a new Lobby with the name
 * `_localId_` Local Id in the form of `[0,x]` that is used as placeholder until an online id (`[1+,x]`) arrives.
 
 ## Get Lobbies
+```
+{
+    "type":"getLobbies",
+    "receiverId":"_serverId_",
+    "messageId":"_messageId_"
+    "data":{}
+}
+```
+Creates a new Lobby with the name
+* `_serverId_` The id of the server on which to create the game. (usually `[1,0]`)
+* `_messageId_` Some `integer` value that identifies this message
 ## Join Lobby
-## Get Game Fields
-## Save Game Field
+```
+{
+    "type":"joinLobby",
+    "receiverId":"_serverId_"
+    "data":{"lobbyName":"_LobbyName_"}
+}
+```
+Joins a lobby
+* `_serverId_` The id of the server.
+* `_LobbyName_` The name of the lobby.
+
+## Get Maps
+```
+{
+    "type":"getMaps",
+    "receiverId":"_serverId_",
+    "senderId":"_playerId_",
+    "data":{}
+}
+```
+* `_playerId_` The id of the player taking the action.
+* `_serverId_` The id of the server from wich to get the map.
+
+## Save Map
+```
+{
+    "type":"saveMap",
+    "receiverId":"_serverId_",
+    "senderId":"_playerId_",
+    "data":[[true,false,true]]
+}
+```
+* `_playerId_` The id of the player taking the action. 
+* `_serverId_` The id of the server on wich to save the map.
+
 ## Set Map
 ```
 {
@@ -71,13 +115,32 @@ Sent if a player wants to move
 * `_playerId_` The id of the player that wants to shot. Usefull if two players play over one keyboard.
 * `_gameId_` The id of the game that is currently played.
 
+
+# The frontend has to implement
+
 ## Receive Lobbies
-## Receive Fields
 ```
 {
-    "name":"abc"
+    "type":"lobbiesResponse",
+    "senderId":"_server_",
+    "data":[{"name":"Lobby1",playerCount:2},{"name":"_someLobby_",playerCount:1}]
 }
 ```
+* `_someLobby_` Name of a Lobby.
+
+## Response to some GetCommand
+```
+{
+    "type":"response",
+    "senderId":"_requestedResourceId_",
+    "data":{"_oldMessageId__ObjectData_"}
+}
+```
+* `_requestedResourceId_` The id of the requested Resource.
+* `_oldMessageId_` The id of the message that represented the get request.
+* `_ObjectData_` The serialized represenation of the object.
+
+
 ## GameSync
 ```
 {
@@ -93,9 +156,12 @@ Tells the frontend to render a new game field.
 ## Spawn
 ```
 {
-    "coords":[5,9],
-    "type":2,
-    "id":[2551,487457]
+    "type":"spawned",
+    "data":{
+        "coords":[5,9],
+        "type":2,
+        "id":[2551,487457]
+    }
 }
 ```
 Valid Types:
@@ -105,11 +171,45 @@ Valid Types:
 * `33` Monster Lvl 2
 * `34` Monster Lvl 3
 * `35` Monster Lvl 4
+
 `0` is `error`
 
 ## Move To
-## Die
-## SetPoints
+```
+{
+    "type":"movedTo",
+    "data":{
+        "id":"_entityId_",
+        "position":[2,4]
+    }
+}
+```
+* `_entityId_` The id of the entity received from `spawn`.
 
+## Kill
+```
+{
+    "type":"kill",
+    "data":{
+        "id":"_entityId_"
+    }
+}
+```
+* `_entityId_` The id of the entity received from `spawn`.
+Removes an object from the game.
+
+
+## SetPoints
+```
+{
+    "type":"kill",
+    "data":{
+        "id":"_playerId_",
+        "points":5400
+    }
+}
+```
+* `_playerId_` The id of the player to set the points.
+Sets the points of a player.
 
 
