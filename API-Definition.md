@@ -38,7 +38,7 @@ Joins a lobby
 * `_serverId_` The id of the server.
 * `_LobbyName_` The name of the lobby.
 
-## Get Maps
+## Get Maps not implemented
 ```
 {
     "type":"getMaps",
