@@ -213,3 +213,15 @@ Removes an object from the game.
 Sets the points of a player.
 
 
+## Respawn
+```
+{
+    "type":"respawn",
+    "data":{
+        "id":"_playerId_",
+        "position":[x,y],
+        "delay":"_timeInMsTillRespawn_",
+    }
+}
+```
+
