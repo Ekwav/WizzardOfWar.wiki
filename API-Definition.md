@@ -146,7 +146,7 @@ Sent if a player wants to move
 {
     "type":"gameSync",
     "data":{
-        "field":[[true,false,....]],
+        "map":{"InternalMap":[[true,false,....]]},
         "players":[{"name":"Jon","points":8000,"id":[2551,487456]}]
     }
 }
